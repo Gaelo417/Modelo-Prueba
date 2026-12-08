@@ -1,0 +1,32 @@
+name: CI
+
+# Este Workflow se ejecuta solo cada vez que subes código (push)
+# o abres/actualizas un Pull Request. Es la parte de "Integración Continua".
+on:
+  push:
+  pull_request:
+
+jobs:
+  pruebas:
+    name: Correr pruebas
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Baja el código del repositorio
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      # 2. Instala PHP en la máquina virtual de GitHub
+      - name: Preparar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      # 3. Instala las dependencias (PHPUnit)
+      - name: Instalar dependencias
+        run: composer install --no-interaction --no-progress
+
+      # 4. Corre las pruebas. Si alguna falla, el check sale ROJO
+      #    y el Pull Request no se puede fusionar.
+      - name: Ejecutar pruebas
+        run: ./vendor/bin/phpunit
