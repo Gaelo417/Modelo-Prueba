@@ -59,7 +59,7 @@ class UrlAnalyzerTest extends TestCase
     public function test_url_invalida_devuelve_100(): void
     {
         $result = $this->analyzer->inspect('esto-no-es-una-url');
-        $this->assertSame(99, $result['score']);
+        $this->assertSame(100, $result['score']);
     }
 
     // ---------- Valores límite ----------
